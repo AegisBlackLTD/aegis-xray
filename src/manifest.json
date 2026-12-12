@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Aegis Black X-ray",
+  "short_name": "Aegis X-ray",
+  "version": "0.1.0",
+  "description": "See what your AI sees: finds text on a web page that AI assistants read but you can't see, such as hidden prompt injection.",
+  "action": {
+    "default_title": "Aegis X-ray: scan this page",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["activeTab", "scripting"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "xray@aegisblack.invalid",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

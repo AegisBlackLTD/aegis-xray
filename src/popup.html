@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aegis X-ray</title>
+<link rel="stylesheet" href="popup.css">
+<script type="module" src="popup.js"></script>
+</head>
+<body>
+<header>
+  <img src="icons/icon32.png" width="20" height="20" alt="">
+  <span class="brand">Aegis Black <strong>X-ray</strong></span>
+</header>
+<main>
+  <p id="status" role="status">Scanning this page&hellip;</p>
+  <ol id="findings"></ol>
+  <details id="info-wrap" hidden>
+    <summary id="info-summary"></summary>
+    <ol id="info"></ol>
+  </details>
+  <div id="actions" hidden>
+    <button id="copy" type="button">Copy report</button>
+  </div>
+</main>
+<footer>
+  <p>Runs only on this tab, only when you click. Nothing leaves your browser.</p>
+  <p class="limits">Checks the main page, not embedded frames. A clean result means nothing hidden was found, not that the page is safe.</p>
+</footer>
+</body>
+</html>

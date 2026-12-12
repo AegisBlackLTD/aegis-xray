@@ -1,0 +1,16 @@
+{
+  "name": "aegis-xray",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension that shows text on a web page that AI assistants read but people can't see.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "scan": "node tools/scan-files.mjs",
+    "package": "sh tools/package.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
