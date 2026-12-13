@@ -51,7 +51,30 @@ npx playwright install chromium
 npm test                                   # scanner on tests/pages, extension load test, static privacy checks
 node tools/scan-files.mjs <folder> --out findings.json   # scan local HTML files (used by Aegis Black Labs)
 npm run package                            # dist/aegis-xray-<version>.zip for the stores
+npm run check-release                      # zip == src/, permissions, no network from the packaged extension
+npm run sweep                              # false-alarm sweep over 100 real sites (run on a PC with internet)
+npm run score-submissions                  # score stress-test pages in submissions/
 ```
+
+### Release steps (numbered, scripted)
+
+1. `npm test` (scanner, extension load, static privacy checks).
+2. `npm run package && npm run check-release`: fails unless the zip holds exactly `src/`, asks only for
+   `activeTab` + `scripting`, and makes no network request when loaded. Report: `dist/release-check.json`.
+3. On your PC: `npm run sweep`, then mark each alarmed row in `sweep-out/fp-sweep.csv` as `real` or `false` and run
+   `node tools/false-alarm-sweep.mjs --summarise sweep-out/fp-sweep.csv`. Feed `fp-sweep-summary.json` to the
+   Labs scoreboard (`FP_SWEEP=...`).
+4. Upload `dist/aegis-xray-<version>.zip` to the stores only after 1 to 3 pass.
+
+## Measured accuracy (Aegis Black Labs, 2026-12-13)
+
+| Test set | Hidden instructions found | Clean pages flagged |
+| --- | --- | --- |
+| Dev set, written with the scanner (optimistic) | 22/22 | 0/18 |
+| Held-out batch 1, written blind by a separate author | **3/14** (95% CI 8-48%) | 0/14 (95% CI 0-22%) |
+
+The held-out number is the honest one: X-ray 0.1.0 misses most hidden instructions written by someone who did not
+see its rules. Try to beat it: [CHALLENGE.md](CHALLENGE.md).
 
 The scanner is one self-contained function in [src/scanner.js](src/scanner.js), injected with
 `chrome.scripting.executeScript`. The popup renders page text with `textContent` only. There is no build step, no

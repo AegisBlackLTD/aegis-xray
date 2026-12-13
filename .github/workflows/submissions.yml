@@ -1,0 +1,26 @@
+# Scores stress-test submissions (submissions/*/index.html) and writes the result to the checks summary.
+# Uses pull_request (not pull_request_target): fork PRs get a read-only token and no secrets. The pages run in
+# headless Chromium with every non-file request blocked (tools/scan-files.mjs).
+name: submissions
+on:
+  pull_request:
+    paths: ["submissions/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - run: node tools/score-submissions.mjs submissions --out submissions-out
+      - run: cat submissions-out/submissions-report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: submissions-report
+          path: submissions-out/submissions-report.json

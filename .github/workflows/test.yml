@@ -7,9 +7,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { persist-credentials: false }
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - name: release check (zip contents, permissions, no network from the packaged extension)
+        run: npm run package && npm run check-release
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-check
+          path: dist/release-check.json
